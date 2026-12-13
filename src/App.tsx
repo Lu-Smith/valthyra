@@ -48,35 +48,158 @@ function ChristmasTree({ glowing }: { glowing: boolean }) {
   )
 }
 
-function Reindeer({ flying }: { flying: boolean }) {
+const reindeerLooks = [
+  {
+    coat: ['#bf8a60', '#80583f', '#49372f'],
+    antler: '#55473b',
+    leftAntler: 'M242 91c-7-15-10-30-8-46 1-12-3-20-10-27m11 31-13-5m13 5 8-12m-18 8-9-2m18 9-7 14m-7-14-13-1',
+    rightAntler: 'M274 91c4-18 12-31 25-39 10-6 14-14 13-22m-19 29-12-9m12 9 11-2m-5-5 8-13m-14 27 10 5m-2-17 12-4',
+    markings: 'M87 143c15-12 32-17 49-16m-38 27c18-9 29-10 42-8',
+  },
+  {
+    coat: ['#d0a078', '#996947', '#614536'],
+    antler: '#655344',
+    leftAntler: 'M242 91c-10-13-15-26-15-41 0-12-5-20-13-25m14 30-14-3m14 3 6-14m-20 7-10-5m23 18-10 12m-8-14-13 2',
+    rightAntler: 'M274 91c2-20 8-35 19-46 8-8 10-17 7-25m-16 34-13-7m13 7 10-5m-4-7 5-14m-9 26 12 1m-15 6 8 11',
+    markings: 'M84 139c12-9 24-12 36-12m-31 21c12-6 22-7 31-5m-24 14c9-4 18-4 25-2',
+  },
+  {
+    coat: ['#a87956', '#644839', '#372f2b'],
+    antler: '#493d34',
+    leftAntler: 'M242 91c-4-17-3-33 3-47 5-11 3-20-3-27m1 32-12-8m12 8 11-9m-19 14-11-4m21 9-5 15m-4-16-13 3',
+    rightAntler: 'M274 91c7-17 17-29 31-35 10-4 16-12 17-20m-23 28-10-11m10 11 12-1m-2-7 11-11m-21 23 11 7m-6-17 12-2',
+    markings: 'M95 143c12-10 24-14 37-13m-31 24c13-7 23-8 34-5',
+  },
+  {
+    coat: ['#c5a17b', '#81634d', '#51443a'],
+    antler: '#635849',
+    leftAntler: 'M242 91c-12-12-19-25-21-40-2-12-8-18-17-22m20 27-14-1m14 1 3-14m-21 7-11-7m24 19-12 10m-8-16-13 5',
+    rightAntler: 'M274 91c0-20 5-36 15-48 7-9 8-18 4-26m-13 36-14-5m14 5 9-8m-7-6 3-14m-8 27 13 3m-16 5 5 12',
+    markings: 'M91 141c14-8 27-10 41-8m-36 18c13-5 23-5 34-2',
+  },
+] as const
+
+function Reindeer({
+  flying,
+  className = '',
+  variant = 0,
+}: {
+  flying: boolean
+  className?: string
+  variant?: 0 | 1 | 2 | 3
+}) {
+  const look = reindeerLooks[variant]
+  const bodyTransform = [
+    '',
+    'translate(5 0) scale(.94 1.04)',
+    'translate(-8 1) scale(1.08 1)',
+    'translate(7 5) scale(.92 .94)',
+  ][variant]
+
   return (
-    <div className={`reindeer ${flying ? 'is-flying' : ''}`} aria-hidden="true">
+    <div className={`reindeer ${flying ? 'is-flying' : ''} ${className}`} aria-hidden="true">
       <svg viewBox="0 0 360 300">
         <defs>
-          <linearGradient id="deer-coat" x1="0" x2="1" y1="0" y2="1">
-            <stop stopColor="#b47750" /><stop offset=".55" stopColor="#805239" /><stop offset="1" stopColor="#503a31" />
+          <linearGradient id={`deer-coat-${variant}`} x1="0" x2="1" y1="0" y2="1">
+            <stop stopColor={look.coat[0]} />
+            <stop offset=".52" stopColor={look.coat[1]} />
+            <stop offset="1" stopColor={look.coat[2]} />
           </linearGradient>
-          <filter id="nose-glow" x="-300%" y="-300%" width="700%" height="700%">
+          <linearGradient id={`deer-leg-${variant}`} x1="0" x2="1">
+            <stop stopColor={look.coat[1]} />
+            <stop offset="1" stopColor={look.coat[2]} />
+          </linearGradient>
+          <linearGradient id={`deer-muzzle-${variant}`} x1="0" x2="0" y1="0" y2="1">
+            <stop stopColor="#e5d5c1" />
+            <stop offset="1" stopColor="#ad9075" />
+          </linearGradient>
+          <filter id={`nose-glow-${variant}`} x="-300%" y="-300%" width="700%" height="700%">
             <feGaussianBlur stdDeviation="9" result="glow" />
             <feMerge><feMergeNode in="glow" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
         </defs>
-        <ellipse cx="156" cy="162" rx="82" ry="48" fill="url(#deer-coat)" />
-        <path d="M207 177c19 15 33 39 34 68l-7 36h-12l-2-42-20-26-16 67h-12l3-67-22-29z" fill="#593d30" />
-        <path d="M112 189c-2 23-5 48-15 72l-8 18h13l17-21 12-55zM158 199c5 22 5 42-1 64l-1 16h12l11-19 1-48z" fill="#684632" />
-        <path d="m86 278 17 1 4 7H83zM149 278h18l3 7h-22zM210 277h17l4 7h-24zM236 277h15l4 7h-19z" fill="#302b29" />
-        <path d="M85 130c-17-13-23-8-27 2 12 4 20 9 27 15M226 130c18-23 32-30 47-25-10 11-22 23-39 34" fill="#805239" />
-        <path d="M208 111c12-23 29-31 49-30 16 1 30 12 34 27 3 12-4 23-18 25-19 3-31 2-43 14l-25-1z" fill="url(#deer-coat)" />
-        <path d="M278 129c11 1 21 5 30 12-10 11-24 13-38 8l-10-9z" fill="#d0a47b" />
-        <path d="M224 113c-14-14-22-12-27-5 8 8 15 13 25 17M267 111c10-14 19-17 26-12-6 10-12 16-23 22" fill="#754a35" />
-        <ellipse cx="281" cy="122" rx="3.5" ry="4" fill="#1f1b1a" />
-        <circle className={flying ? 'rudolph-nose is-lit' : 'rudolph-nose'} cx="303" cy="140" r="7" fill="#6e4235" />
-        <path d="M243 88c-1-20 3-32 12-42 9-10 13-18 11-29m-12 33-15-7m15 7 12-8m-23 17-11-2m33-13 12-10m-40 19-5-14m5 14 12-3" fill="none" stroke="#59483c" strokeWidth="5" strokeLinecap="round" />
-        <path d="M277 91c9-18 19-26 31-27 11 0 18 8 17 18-11-5-17-3-24 3m-6-12 4-13m6 11 11-10m-31 22-12-4" fill="none" stroke="#59483c" strokeWidth="5" strokeLinecap="round" />
-        <path d="M84 153c-14 0-22 5-28 15" fill="none" stroke="#5d402f" strokeWidth="8" strokeLinecap="round" />
-        <path d="M119 133c26 13 56 16 81 5" fill="none" stroke="#d39b6c" strokeOpacity=".55" strokeWidth="4" strokeLinecap="round" />
+
+        <g transform={bodyTransform}>
+        <ellipse cx="178" cy="286" rx="112" ry="8" fill="#263a3a" opacity=".17" />
+        <path
+          d={[
+            'M67 143c-11-12-22-15-32-10 4 11 13 20 27 25l9-4z',
+            'M68 145c-13-10-23-12-31-6 6 10 15 16 28 20l7-6z',
+            'M67 141c-10-11-20-15-29-11 4 11 13 19 25 24l9-5z',
+            'M67 147c-12-8-22-9-29-3 7 9 16 14 29 17l6-7z',
+          ][variant]}
+          fill={`url(#deer-coat-${variant})`}
+        />
+        <path d="M39 137c9-2 17 4 23 14-8-2-16-7-23-14Z" fill="#e6d8c7" opacity=".84" />
+
+        <g className="leg leg-rear-far" fill={`url(#deer-leg-${variant})`} stroke="#3f332d" strokeOpacity=".32" strokeWidth="1.5">
+          <path d="M91 178c-3 19-11 37-12 52-1 12 8 19 10 29l-3 20h12l7-21c2-9-3-16-3-25l11-48z" />
+          <path d="m84 276 14 1 4 7c-5 3-15 3-22 0z" fill="#302b28" stroke="none" />
+        </g>
+        <g className="leg leg-front-far" fill={`url(#deer-leg-${variant})`} stroke="#3f332d" strokeOpacity=".32" strokeWidth="1.5">
+          <path d="M202 171c7 15 11 31 16 44 5 12 2 19-4 30l-2 34h12l8-35c4-13 1-23-4-35l-11-46z" />
+          <path d="m210 276 14 1 4 7c-5 3-15 3-22 0z" fill="#302b28" stroke="none" />
+        </g>
+        <g className="leg leg-rear-near" fill={`url(#deer-leg-${variant})`} stroke="#3f332d" strokeOpacity=".38" strokeWidth="1.5">
+          <path d="M122 187c5 18 9 34 9 47 0 10-11 17-13 27l-1 22h12l8-22c4-11 1-18-1-28l8-42z" />
+          <path d="m116 278 14 1 4 7c-5 3-15 3-22 0z" fill="#292724" stroke="none" />
+        </g>
+        <g className="leg leg-front-near" fill={`url(#deer-leg-${variant})`} stroke="#3f332d" strokeOpacity=".38" strokeWidth="1.5">
+          <path d="M222 165c8 17 17 32 19 48 2 12-7 19-8 29l3 41h12l5-43c2-12-2-22-6-34l-9-44z" />
+          <path d="m236 278 14 1 4 7c-5 3-15 3-22 0z" fill="#292724" stroke="none" />
+        </g>
+
+        <path d="M57 148c2-22 18-40 42-49 21-8 49-7 69-2 27-4 52 5 66 24 11 14 15 31 8 48-8 22-34 34-67 38-42 6-89-1-108-18-10-9-13-23-10-41Z" fill={`url(#deer-coat-${variant})`} />
+        <path d="M67 149c7-17 22-28 40-35 14-5 28-8 43-7-20 13-30 29-31 48-1 15 8 32 22 48-26-1-48-7-64-17-11-8-16-22-10-37Z" fill="#3c302a" opacity=".19" />
+        {variant === 1 && <path d="M69 145c10-20 28-31 49-33-13 12-18 25-16 39 2 11 8 20 17 29-22-3-39-11-48-23-3-4-4-8-2-12Z" fill="#ead8c3" opacity=".67" />}
+        {variant === 2 && <path d="M67 150c6-18 17-28 34-36-8 15-9 29-4 42 5 13 14 22 27 31-23-1-42-8-52-19-5-5-7-11-5-18Z" fill="#332d2a" opacity=".62" />}
+        {variant === 3 && <g fill="#e6d6c1" opacity=".8"><ellipse cx="91" cy="131" rx="5" ry="2.5" /><ellipse cx="105" cy="126" rx="4" ry="2" /><ellipse cx="118" cy="129" rx="4" ry="2" /><ellipse cx="84" cy="141" rx="3" ry="2" /></g>}
+        <path d="M62 164c26 12 53 15 81 11 27-4 48-15 67-33-2 23-17 42-41 53-34 14-79 13-103-3-7-5-10-16-4-28Z" fill={`url(#deer-muzzle-${variant})`} opacity=".72" />
+        <path d="M70 125c21-17 49-25 79-24m-66 37c20-12 41-17 63-17m-48 57c20 8 43 10 65 6" fill="none" stroke="#f0d7b8" strokeOpacity=".19" strokeWidth="2" strokeLinecap="round" />
+        <path d={look.markings} fill="none" stroke="#ead9c5" strokeOpacity={variant === 2 ? '.22' : '.46'} strokeWidth={variant === 1 ? '3' : '2'} strokeLinecap="round" />
+        <path d="M190 125c12 5 20 17 20 31 0 16-9 28-21 36 22-3 39-15 46-32 7-17 2-35-9-49-9-11-20-17-34-20 7 9 6 22-2 34Z" fill="#372f2b" opacity=".2" />
+
+        <path d="M203 131c8-20 20-39 34-48 10-6 24-8 37-4 17 5 27 17 29 30 2 9-4 17-13 20-11 4-24 2-35 8-11 6-19 18-31 31l-23-6z" fill={`url(#deer-coat-${variant})`} />
+        <path d="M214 155c10 2 20 2 28-3-6 13-13 24-21 33l-19-9z" fill="#e2d4c3" opacity=".9" />
+        <path d="M288 121c13 1 23 6 32 14-4 9-12 14-23 14-10 0-19-4-26-10 5-9 10-14 17-18Z" fill={`url(#deer-muzzle-${variant})`} />
+        <path d="M298 133c9 0 15 2 22 6-5 6-12 8-21 7-6-1-11-3-15-6 4-4 8-6 14-7Z" fill="#3c302a" opacity=".25" />
+        <path d="M223 104c-13-12-25-15-33-10 6 11 17 18 30 22m39-33c13-10 26-11 33-4-7 11-17 16-31 18" fill={look.coat[1]} />
+        <path d="M224 105c-8-6-14-8-19-7m54-18c8-5 15-6 20-4" fill="none" stroke="#d5b393" strokeOpacity=".5" strokeWidth="2" strokeLinecap="round" />
+
+        <path d={look.leftAntler} fill="none" stroke={look.antler} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={look.rightAntler} fill="none" stroke={look.antler} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M239 83c-2-14-1-25 3-35m33 39c7-14 15-23 25-29" fill="none" stroke="#d3c5ad" strokeOpacity=".42" strokeWidth="1.5" />
+
+        <ellipse cx="283" cy="113" rx="3" ry="4" fill="#211e1a" />
+        <circle cx="284" cy="112" r="1" fill="#f2e7d8" />
+        <path d="M273 120c4 2 8 2 12 1" fill="none" stroke="#47372e" strokeWidth="1.6" strokeLinecap="round" />
+        <circle
+          className={flying ? 'rudolph-nose is-lit' : 'rudolph-nose'}
+          cx="318"
+          cy="141"
+          r={variant === 0 ? 5 : 4}
+          fill={flying ? '#ed2634' : '#43332c'}
+          filter={flying ? `url(#nose-glow-${variant})` : undefined}
+        />
+        <path d="M115 110c9 6 17 8 26 8m-25 7c8 4 14 5 22 5" fill="none" stroke="#f0dfc7" strokeOpacity=".34" strokeWidth="1.5" strokeLinecap="round" />
+        </g>
       </svg>
     </div>
+  )
+}
+
+function Moon({ onClick, companionsArrived }: { onClick: () => void; companionsArrived: boolean }) {
+  return (
+    <button
+      className={`moon ${companionsArrived ? 'moon-welcomed' : ''}`}
+      type="button"
+      onClick={onClick}
+      aria-label={companionsArrived ? 'The reindeer have arrived to greet Rudolph' : 'Click the moon to call three reindeer to greet Rudolph'}
+      aria-pressed={companionsArrived}
+      title="Call Rudolph's friends"
+    >
+      <span aria-hidden="true" />
+    </button>
   )
 }
 
@@ -106,11 +229,15 @@ function WinterLandscape() {
 
 function App() {
   const [flying, setFlying] = useState(false)
+  const [companionsArrived, setCompanionsArrived] = useState(false)
 
-  const wakeTheMagic = () => setFlying((wasFlying) => !wasFlying)
+  const wakeTheMagic = () => {
+    setCompanionsArrived(false)
+    setFlying((wasFlying) => !wasFlying)
+  }
 
   return (
-    <main className={`christmas-page ${flying ? 'magic-awake' : ''}`}>
+    <main className={`christmas-page ${flying ? 'magic-awake' : ''} ${companionsArrived ? 'companions-welcomed' : ''}`}>
       <WinterLandscape />
       <div className="snowfall snowfall-back" aria-hidden="true" />
       <div className="snowfall snowfall-front" aria-hidden="true" />
@@ -129,9 +256,17 @@ function App() {
         <div className="greeting-signoff"><span className="signoff-rule" /> MADE FOR THE MOST WONDERFUL TIME <span className="signoff-rule" /></div>
       </section>
 
-      <div className="moon" aria-hidden="true"><span /></div>
+      <Moon onClick={() => setCompanionsArrived(true)} companionsArrived={companionsArrived} />
       <div className="flight-trail" aria-hidden="true" />
       <Reindeer flying={flying} />
+      {([1, 2, 3] as const).map((variant) => (
+        <Reindeer
+          key={variant}
+          flying={false}
+          variant={variant}
+          className={`companion companion-${variant} ${companionsArrived ? 'has-arrived' : ''}`}
+        />
+      ))}
 
       <div className="tree-wrap">
         <button
@@ -148,8 +283,8 @@ function App() {
       </div>
 
       <div className="bottom-note"><span>❄</span> WISHING YOU A PEACEFUL CHRISTMAS <span>❄</span></div>
-      <div className={`magic-message ${flying ? 'message-visible' : ''}`} aria-live="polite">
-        {flying ? 'Rudolph is leading the way!' : 'The sky is waiting for a little wonder.'}
+      <div className={`magic-message ${companionsArrived ? 'friends-arrived' : ''}`} aria-live="polite">
+        {companionsArrived ? 'Rudolph’s friends have arrived!' : flying ? 'Rudolph is leading the way!' : 'The sky is waiting for a little wonder.'}
       </div>
     </main>
   )
