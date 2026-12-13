@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import './App.css'
+
+const Reindeer3D = lazy(() => import('./Reindeer3D'))
 
 function ChristmasTree({ glowing }: { glowing: boolean }) {
   return (
@@ -79,7 +81,7 @@ const reindeerLooks = [
   },
 ] as const
 
-function Reindeer({
+export function Reindeer({
   flying,
   className = '',
   variant = 0,
@@ -258,15 +260,9 @@ function App() {
 
       <Moon onClick={() => setCompanionsArrived(true)} companionsArrived={companionsArrived} />
       <div className="flight-trail" aria-hidden="true" />
-      <Reindeer flying={flying} />
-      {([1, 2, 3] as const).map((variant) => (
-        <Reindeer
-          key={variant}
-          flying={false}
-          variant={variant}
-          className={`companion companion-${variant} ${companionsArrived ? 'has-arrived' : ''}`}
-        />
-      ))}
+      <Suspense fallback={null}>
+        <Reindeer3D flying={flying} companionsArrived={companionsArrived} />
+      </Suspense>
 
       <div className="tree-wrap">
         <button

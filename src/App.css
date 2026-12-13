@@ -15,6 +15,15 @@
   height: 100%;
 }
 
+.herd-canvas {
+  position: absolute !important;
+  z-index: 2;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none;
+}
+
 .christmas-page::before {
   position: absolute;
   z-index: -2;
